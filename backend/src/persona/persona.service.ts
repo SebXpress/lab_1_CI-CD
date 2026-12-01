@@ -1,10 +1,6 @@
-import {
-  ConflictException,
-  Injectable,
-  NotFoundException,
-} from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { QueryFailedError, Repository } from 'typeorm';
+import { Repository } from 'typeorm';
 import { CreatePersonaDto } from './dto/create-persona.dto';
 import { UpdatePersonaDto } from './dto/update-persona.dto';
 import { Persona } from './entities/persona.entity';
@@ -18,17 +14,11 @@ export class PersonaService {
 
   async create(createPersonaDto: CreatePersonaDto) {
     const persona = this.personaRepository.create(createPersonaDto);
-    try {
-      return await this.personaRepository.save(persona);
-    } catch (error) {
-      this.handleDatabaseError(error);
-    }
+    return await this.personaRepository.save(persona);
   }
 
   async findAll() {
-    return this.personaRepository.find({
-      order: { apellidos: 'ASC', nombres: 'ASC', id_persona: 'ASC' },
-    });
+    return await this.personaRepository.find();
   }
 
   async findOne(id: string) {
@@ -42,37 +32,12 @@ export class PersonaService {
   async update(id: string, updatePersonaDto: UpdatePersonaDto) {
     const persona = await this.findOne(id);
     this.personaRepository.merge(persona, updatePersonaDto);
-    try {
-      return await this.personaRepository.save(persona);
-    } catch (error) {
-      this.handleDatabaseError(error);
-    }
+    return await this.personaRepository.save(persona);
   }
 
   async remove(id: string) {
-    try {
-      const result = await this.personaRepository.delete({ id_persona: id });
-      if (!result.affected) {
-        throw new NotFoundException('Persona no encontrada');
-      }
-      return { message: 'Persona eliminada correctamente' };
-    } catch (error) {
-      this.handleDatabaseError(error);
-    }
-  }
-
-  private handleDatabaseError(error: unknown): never {
-    if (error instanceof QueryFailedError) {
-      const code = (error.driverError as { code?: string }).code;
-      if (code === '23505') {
-        throw new ConflictException(
-          'Ya existe una persona con esa identificacion',
-        );
-      }
-      if (code === '23503') {
-        throw new ConflictException('La persona tiene registros relacionados');
-      }
-    }
-    throw error;
+    const persona = await this.findOne(id);
+    await this.personaRepository.remove(persona);
+    return { message: 'Persona eliminada correctamente' };
   }
 }
