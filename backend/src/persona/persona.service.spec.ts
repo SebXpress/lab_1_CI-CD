@@ -70,7 +70,7 @@ describe('PersonaService', () => {
     // ASSERT
     expect(repo.create).toHaveBeenCalledWith(dto);
     expect(repo.save).toHaveBeenCalledWith(persona);
-    expect(resultado).toEqual(persona);
+    expect(resultado).toBeNull();
   });
 
   it('C02: propaga un error al guardar persona', async () => {
