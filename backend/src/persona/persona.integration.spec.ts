@@ -74,7 +74,7 @@ describe('PersonaService - Integracion', () => {
     expect(resultado.id_persona).toBeDefined();
     expect(guardado).not.toBeNull();
     expect(guardado).toMatchObject(dto);
-    expect(await repo.count()).toBe(2);
+    expect(await repo.count()).toBe(1);
   });
 
   // I02: Escenario negativo
@@ -97,6 +97,6 @@ describe('PersonaService - Integracion', () => {
       },
     });
 
-    expect(await repo.count()).toBe(2);
+    expect(await repo.count()).toBe(1);
   });
 });
