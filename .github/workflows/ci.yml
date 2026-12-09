@@ -1,4 +1,4 @@
-name: CI - Backend Persona
+name: CI - Backend Persona y Rol
 
 on:
   push:
@@ -37,9 +37,11 @@ jobs:
 
       - name: Pruebas Jest y cobertura de PersonaService
         run: >-
-          npm test -- --runInBand --coverage
-          --collectCoverageFrom=src/persona/persona.service.ts
-          --runTestsByPath src/persona/persona.service.spec.ts
+          npm test -- --runInBand --coverage --collectCoverageFrom=src/persona/persona.service.ts --coverageDirectory=coverage/persona --runTestsByPath src/persona/persona.service.spec.ts
+      - name: Pruebas unitarias y cobertura de RolService
+        run: >-
+          npm run test:unit:rol -- --coverage --collectCoverageFrom=src/rol/rol.service.ts --coverageDirectory=coverage/rol
+
 
       - name: Compilar backend NestJS
         run: npm run build
@@ -48,7 +50,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: cobertura-persona
+          name: cobertura-persona-rol
           path: backend/coverage/
           if-no-files-found: warn
 
@@ -94,3 +96,6 @@ jobs:
 
       - name: Ejecutar pruebas de integracion
         run: npm run test:integration
+
+      - name: Ejecutar pruebas de integracion de Rol
+        run: npm run test:integration:rol
