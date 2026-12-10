@@ -38,7 +38,7 @@ jobs:
       - name: Pruebas Jest y cobertura de PersonaService
         run: >-
           npm test -- --runInBand --coverage --collectCoverageFrom=src/persona/persona.service.ts --coverageDirectory=coverage/persona --runTestsByPath src/persona/persona.service.spec.ts
-      - name: Pruebas unitarias y cobertura de RolService
+      - name: Pruebas unitarias y cobertura de Rol
         run: >-
           npm run test:unit:rol -- --coverage --collectCoverageFrom=src/rol/rol.service.ts --coverageDirectory=coverage/rol
 
@@ -96,6 +96,3 @@ jobs:
 
       - name: Ejecutar pruebas de integracion
         run: npm run test:integration
-
-      - name: Ejecutar pruebas de integracion de Rol
-        run: npm run test:integration:rol
